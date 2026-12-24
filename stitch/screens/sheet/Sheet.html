@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sheet — Shaft CFM Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="../../fonts/fonts.css" rel="stylesheet">
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    /* Thin engineering scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(118, 118, 127, 0.35); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(118, 118, 127, 0.55); }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-selection-tint dark:selection:bg-dark-selection-tint">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- TOP RIBBON (Two Rows) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <!-- Row 1: Brand, Editable Project Name, Page Tabs -->
+      <div class="flex items-center justify-between gap-gutter-md xl:gap-gutter-lg px-gutter-md xl:px-gutter-lg py-1.5 xl:py-gutter-sm">
+        <div class="flex items-center gap-gutter-sm xl:gap-gutter-md min-w-0">
+          <!-- App Logo Square -->
+          <div class="w-8 h-8 rounded bg-accent flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[18px] text-light-on-primary">air</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-gutter-sm">
+              <input
+                type="text"
+                value="TOWER A – TOILET EXHAUST"
+                aria-label="Project name"
+                class="bg-transparent border border-transparent hover:border-light-outline-variant dark:hover:border-dark-outline-variant focus:border-accent focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container rounded-xs px-gutter-xs py-0 font-headline text-title-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-accent w-52 xl:w-64"
+              >
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="body-sm">13 of 13 shafts · 34 floors</span>
+          </div>
+        </div>
+
+        <!-- Page Tabs -->
+        <nav aria-label="Primary pages" class="flex items-center gap-gutter-xs shrink-0">
+          <a href="../sheet/Sheet.html" aria-current="page" class="px-gutter-sm xl:px-gutter-md py-gutter-xs rounded-sm bg-light-selection-tint dark:bg-dark-selection-tint text-light-primary dark:text-dark-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sheet</span>
+          </a>
+          <a href="../floors/Floors.html" class="px-gutter-sm xl:px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Floors</span>
+          </a>
+          <a href="../chart/Chart.html" class="px-gutter-sm xl:px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Chart</span>
+          </a>
+          <a href="../settings/Settings.html" class="px-gutter-sm xl:px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Row 2: Pill-shaped Toolbar -->
+      <div class="flex items-center justify-between gap-gutter-sm px-gutter-md xl:px-gutter-lg py-gutter-xs bg-light-surface dark:bg-dark-surface overflow-x-auto">
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+          <!-- Group 1: Project I/O -->
+          <button type="button" title="Open project" aria-label="Open project" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[17px]">folder_open</span>
+          </button>
+          <button type="button" title="Save project" aria-label="Save project" onclick="showToast('Project saved locally.')" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[17px]">save</span>
+          </button>
+          <button type="button" title="Paste from Excel" aria-label="Paste from Excel" onclick="openModal('modal-paste-excel')" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[17px]">table_view</span>
+          </button>
+
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+
+          <!-- Group 2: Clipboard -->
+          <button type="button" title="Cut (Ctrl+X)" aria-label="Cut" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[17px]">content_cut</span>
+          </button>
+          <button type="button" title="Copy (Ctrl+C)" aria-label="Copy" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[17px]">content_copy</span>
+          </button>
+          <button type="button" title="Paste (Ctrl+V)" aria-label="Paste" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[17px]">content_paste</span>
+          </button>
+
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+
+          <!-- Group 3: Grid Fill -->
+          <button type="button" title="Clear selection (Del)" aria-label="Clear" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[17px]">backspace</span>
+          </button>
+          <button type="button" title="Fill down (Ctrl+D)" aria-label="Fill down" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[17px]">south</span>
+          </button>
+          <button type="button" title="Fill right (Ctrl+R)" aria-label="Fill right" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[17px]">east</span>
+          </button>
+
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+
+          <!-- Group 4: Override & Sizing Method -->
+          <button type="button" title="Override duct size" aria-label="Override size" onclick="openModal('modal-override-size')" class="p-1 rounded-sm text-light-primary dark:text-dark-primary hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[17px]">straighten</span>
+          </button>
+          <div class="inline-flex items-center bg-light-surface-container dark:bg-dark-surface-container-high rounded-full p-0.5 border border-light-outline-variant dark:border-dark-outline-variant" role="group" aria-label="Sizing method">
+            <button type="button" id="btn-method-chart" onclick="setSizingMethod('chart')" class="px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Chart</span>
+            </button>
+            <button type="button" id="btn-method-calc" onclick="setSizingMethod('calc')" class="px-gutter-sm py-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Calc</span>
+            </button>
+          </div>
+
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+
+          <!-- Group 5: Structure -->
+          <button type="button" title="Add shaft" aria-label="Add shaft" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[17px]">view_column</span>
+          </button>
+          <button type="button" title="Insert floor" aria-label="Insert floor" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[17px]">add_row_below</span>
+          </button>
+
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+
+          <!-- Group 6: Labelled Toggle Switches -->
+          <label class="inline-flex items-center gap-gutter-xs cursor-pointer px-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="label-sm">Cumulative CFM</span>
+            <button type="button" id="toggle-ccfm" role="switch" aria-checked="true" onclick="toggleGridCol('ccfm', this)" class="relative inline-flex h-4 w-7 shrink-0 items-center rounded-full bg-accent transition-colors duration-state-change">
+              <span class="inline-block h-3 w-3 translate-x-3.5 rounded-full bg-light-surface-container-lowest transition-transform duration-state-change"></span>
+            </button>
+          </label>
+          <label class="inline-flex items-center gap-gutter-xs cursor-pointer px-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="label-sm">Friction</span>
+            <button type="button" id="toggle-fric" role="switch" aria-checked="true" onclick="toggleGridCol('fric', this)" class="relative inline-flex h-4 w-7 shrink-0 items-center rounded-full bg-accent transition-colors duration-state-change">
+              <span class="inline-block h-3 w-3 translate-x-3.5 rounded-full bg-light-surface-container-lowest transition-transform duration-state-change"></span>
+            </button>
+          </label>
+
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+
+          <!-- Group 7: Export & Calculator -->
+          <button type="button" title="Copy for Excel" aria-label="Copy for Excel" onclick="showToast('Copied. Paste into Excel with merged sizes.')" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[17px]">ios_share</span>
+          </button>
+          <button type="button" title="Duct calculator" aria-label="Duct calculator" onclick="toggleCalcPanel()" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[17px]">calculate</span>
+          </button>
+
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+
+          <!-- Group 8: Sheet Zoom -->
+          <div class="inline-flex items-center">
+            <button type="button" title="Zoom out" aria-label="Zoom out" onclick="stepSheetZoom(-10)" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]">remove</span>
+            </button>
+            <button type="button" id="btn-sheet-zoom" title="Zoom percentage" aria-label="Zoom percentage" aria-haspopup="true" aria-expanded="false" onclick="toggleZoomMenu(event, this)" class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-sm font-mono text-mono-sm tabular-nums text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span id="sheet-zoom-label" data-design-text-token="mono-sm">100%</span>
+              <span class="material-symbols-outlined text-[15px] text-light-on-surface-variant dark:text-dark-on-surface-variant">arrow_drop_down</span>
+            </button>
+            <button type="button" title="Zoom in" aria-label="Zoom in" onclick="stepSheetZoom(10)" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Far right: Light/Dark Theme Toggle & Properties Panel Toggle -->
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button type="button" id="btn-toggle-props" onclick="togglePropsPanel()" title="Toggle Shaft Properties" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-accent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px] text-accent">tune</span>
+            <span data-design-text-token="label-sm">Properties</span>
+          </button>
+          <button type="button" onclick="toggleTheme()" title="Toggle light / dark mode" aria-label="Toggle light or dark mode" class="w-7 h-7 inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px] dark:hidden">dark_mode</span>
+            <span class="material-symbols-outlined text-[16px] hidden dark:inline-block">light_mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA: Hint + Spreadsheet Grid + Right Properties Panel -->
+    <main class="flex-1 flex min-w-0 overflow-hidden">
+      <!-- Left: Hint + Spreadsheet Grid -->
+      <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <!-- Hint Line -->
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-md xl:px-gutter-lg py-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate min-w-0" data-design-text-token="body-sm">
+            Click or drag to select · type to edit · Ctrl+C/V · drag the orange square to fill · click a size to override
+          </p>
+          <div class="flex items-center gap-gutter-md font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0 whitespace-nowrap">
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="w-2 h-2 rounded-xs bg-accent inline-block"></span>
+              <span data-design-text-token="mono-sm">TX-4 · Floor 28</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Spreadsheet Grid Container (Frozen Headers & Frozen Floor Column) -->
+        <div class="flex-1 overflow-auto bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest relative" id="grid-container">
+          <table class="border-collapse w-max min-w-full text-left select-none" id="cfm-grid">
+            <colgroup>
+              <col>
+              <col>
+              <!-- TX-1 -->
+              <col>
+              <col>
+              <!-- TX-2A -->
+              <col class="bg-light-surface-container-low/70 dark:bg-dark-surface-container-low/75">
+              <col class="bg-light-surface-container-low/70 dark:bg-dark-surface-container-low/75">
+              <!-- TX-2B -->
+              <col>
+              <col>
+              <!-- TX-4 (active shaft) -->
+              <col class="bg-light-selection-tint/30 dark:bg-dark-selection-tint/35">
+              <col class="col-ccfm bg-light-selection-tint/30 dark:bg-dark-selection-tint/35">
+              <col class="col-fric bg-light-selection-tint/30 dark:bg-dark-selection-tint/35">
+              <col class="bg-light-selection-tint/30 dark:bg-dark-selection-tint/35">
+              <!-- TX-5 -->
+              <col>
+              <col>
+              <!-- TX-6 -->
+              <col class="bg-light-surface-container-low/70 dark:bg-dark-surface-container-low/75">
+              <col class="bg-light-surface-container-low/70 dark:bg-dark-surface-container-low/75">
+              <!-- TX-7 -->
+              <col>
+              <col>
+              <!-- Add (+) -->
+              <col>
+            </colgroup>
+            <thead class="sticky top-0 z-20">
+              <!-- Optional Excel-style Column Letters Row -->
+              <tr class="bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <th class="sticky left-0 z-30 w-9 min-w-[36px] bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center font-mono text-mono-sm py-0.5"></th>
+                <th class="sticky left-9 z-30 w-20 min-w-[80px] bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center font-mono text-mono-sm py-0.5">A</th>
+                <th class="font-mono text-mono-sm text-center py-0.5 border-r border-light-outline-variant dark:border-dark-outline-variant">B</th>
+                <th class="font-mono text-mono-sm text-center py-0.5 border-r border-light-outline-variant dark:border-dark-outline-variant">C</th>
+                <th class="font-mono text-mono-sm text-center py-0.5 border-r border-light-outline-variant dark:border-dark-outline-variant">D</th>
+                <th class="font-mono text-mono-sm text-center py-0.5 border-r border-light-outline-variant dark:border-dark-outline-variant">E</th>
+                <th class="font-mono text-mono-sm text-center py-0.5 border-r border-light-outline-variant dark:border-dark-outline-variant">F</th>
+                <th class="font-mono text-mono-sm text-center py-0.5 border-r border-light-outline-variant dark:border-dark-outline-variant">G</th>
+                <th class="font-mono text-mono-sm text-center py-0.5 border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-selection-tint dark:bg-dark-selection-tint text-light-primary dark:text-dark-primary">H</th>
+                <th class="font-mono text-mono-sm text-center py-0.5 border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-selection-tint dark:bg-dark-selection-tint text-light-primary dark:text-dark-primary col-ccfm">I</th>
+                <th class="font-mono text-mono-sm text-center py-0.5 border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-selection-tint dark:bg-dark-selection-tint text-light-primary dark:text-dark-primary col-fric">J</th>
+                <th class="font-mono text-mono-sm text-center py-0.5 border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-selection-tint dark:bg-dark-selection-tint text-light-primary dark:text-dark-primary">K</th>
+                <th class="font-mono text-mono-sm text-center py-0.5 border-r border-light-outline-variant dark:border-dark-outline-variant">L</th>
+                <th class="font-mono text-mono-sm text-center py-0.5 border-r border-light-outline-variant dark:border-dark-outline-variant">M</th>
+                <th class="font-mono text-mono-sm text-center py-0.5 border-r border-light-outline-variant dark:border-dark-outline-variant">N</th>
+                <th class="font-mono text-mono-sm text-center py-0.5 border-r border-light-outline-variant dark:border-dark-outline-variant">O</th>
+                <th class="font-mono text-mono-sm text-center py-0.5 border-r border-light-outline-variant dark:border-dark-outline-variant">P</th>
+                <th class="font-mono text-mono-sm text-center py-0.5 border-r border-light-outline-variant dark:border-dark-outline-variant">Q</th>
+                <th class="font-mono text-mono-sm text-center py-0.5"></th>
+              </tr>
+
+              <!-- Header Row 1: FLOOR + Merged Shaft Headers + Add (+) -->
+              <tr class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <th class="sticky left-0 z-30 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant"></th>
+                <th rowspan="2" class="sticky left-9 z-30 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-left align-middle">
+                  <span data-design-text-token="label-sm">FLOOR</span>
+                </th>
+                <!-- Shaft TX-1 -->
+                <th colspan="2" oncontextmenu="openHeaderMenu(event, 'TX-1')" class="border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs text-center">
+                  <div class="flex items-center justify-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-grab">drag_indicator</span>
+                    <span class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">TX-1</span>
+                  </div>
+                </th>
+                <!-- Shaft TX-2A -->
+                <th colspan="2" oncontextmenu="openHeaderMenu(event, 'TX-2A')" class="border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs text-center">
+                  <div class="flex items-center justify-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-grab">drag_indicator</span>
+                    <span class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">TX-2A</span>
+                  </div>
+                </th>
+                <!-- Shaft TX-2B -->
+                <th colspan="2" oncontextmenu="openHeaderMenu(event, 'TX-2B')" class="border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs text-center">
+                  <div class="flex items-center justify-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-grab">drag_indicator</span>
+                    <span class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">TX-2B</span>
+                  </div>
+                </th>
+                <!-- Selected Shaft TX-4 (Tinted Header) -->
+                <th colspan="4" id="hdr-tx4" oncontextmenu="openHeaderMenu(event, 'TX-4')" class="border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs text-center bg-light-selection-tint dark:bg-dark-selection-tint border-t-2 border-t-accent">
+                  <div class="flex items-center justify-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-[14px] text-light-primary dark:text-dark-primary cursor-grab">drag_indicator</span>
+                    <span class="font-headline text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">TX-4</span>
+                  </div>
+                </th>
+                <!-- Shaft TX-5 -->
+                <th colspan="2" oncontextmenu="openHeaderMenu(event, 'TX-5')" class="border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs text-center">
+                  <div class="flex items-center justify-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-grab">drag_indicator</span>
+                    <span class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">TX-5</span>
+                  </div>
+                </th>
+                <!-- Shaft TX-6 -->
+                <th colspan="2" oncontextmenu="openHeaderMenu(event, 'TX-6')" class="border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs text-center">
+                  <div class="flex items-center justify-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-grab">drag_indicator</span>
+                    <span class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">TX-6</span>
+                  </div>
+                </th>
+                <!-- Shaft TX-7 -->
+                <th colspan="2" oncontextmenu="openHeaderMenu(event, 'TX-7')" class="border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs text-center">
+                  <div class="flex items-center justify-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-grab">drag_indicator</span>
+                    <span class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">TX-7</span>
+                  </div>
+                </th>
+                <!-- Add Shaft Column -->
+                <th rowspan="2" class="w-10 min-w-[40px] px-gutter-xs py-gutter-xs text-center align-middle">
+                  <button type="button" title="Add shaft" aria-label="Add shaft" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-accent transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]">add</span>
+                  </button>
+                </th>
+              </tr>
+
+              <!-- Header Row 2: Sub-columns CFM / C.CFM / FRIC / SIZE -->
+              <tr class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <th class="sticky left-0 z-30 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant"></th>
+                <!-- TX-1 -->
+                <th class="w-16 min-w-[64px] px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-right">CFM</th>
+                <th class="w-20 min-w-[80px] px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-center">SIZE</th>
+                <!-- TX-2A -->
+                <th class="w-16 min-w-[64px] px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-right">CFM</th>
+                <th class="w-20 min-w-[80px] px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-center">SIZE</th>
+                <!-- TX-2B -->
+                <th class="w-16 min-w-[64px] px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-right">CFM</th>
+                <th class="w-20 min-w-[80px] px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-center">SIZE</th>
+                <!-- TX-4 (Active Shaft with C.CFM & FRIC) -->
+                <th class="w-16 min-w-[64px] px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-selection-tint dark:bg-dark-selection-tint text-light-primary dark:text-dark-primary font-label text-label-sm text-right">CFM</th>
+                <th class="w-16 min-w-[64px] px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-selection-tint dark:bg-dark-selection-tint text-light-primary dark:text-dark-primary font-label text-label-sm text-right col-ccfm">C.CFM</th>
+                <th class="w-16 min-w-[64px] px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-selection-tint dark:bg-dark-selection-tint text-light-primary dark:text-dark-primary font-label text-label-sm text-right col-fric">FRIC</th>
+                <th class="w-20 min-w-[80px] px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-selection-tint dark:bg-dark-selection-tint text-light-primary dark:text-dark-primary font-label text-label-sm text-center">SIZE</th>
+                <!-- TX-5 -->
+                <th class="w-16 min-w-[64px] px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-right">CFM</th>
+                <th class="w-20 min-w-[80px] px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-center">SIZE</th>
+                <!-- TX-6 -->
+                <th class="w-16 min-w-[64px] px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-right">CFM</th>
+                <th class="w-20 min-w-[80px] px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-center">SIZE</th>
+                <!-- TX-7 -->
+                <th class="w-16 min-w-[64px] px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-right">CFM</th>
+                <th class="w-20 min-w-[80px] px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-center">SIZE</th>
+              </tr>
+            </thead>
+
+            <tbody class="font-mono text-mono-sm tabular-nums" oncontextmenu="openCellMenu(event)">
+              <!-- ROOF ROW -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">1</td>
+                <td class="sticky left-9 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">ROOF</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right text-light-on-surface-variant dark:text-dark-on-surface-variant">1850</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center font-semibold">22X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right text-light-on-surface-variant dark:text-dark-on-surface-variant">1400</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center font-semibold">18X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right text-light-on-surface-variant dark:text-dark-on-surface-variant">1125</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center font-semibold">16X8</td>
+                <!-- TX-4 Roof -->
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right text-light-on-surface-variant dark:text-dark-on-surface-variant">—</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right font-semibold col-ccfm">2450</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.088</td>
+                <td onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center font-semibold cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">22X8</td>
+                <!-- TX-5, TX-6, TX-7 -->
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right text-light-on-surface-variant dark:text-dark-on-surface-variant">950</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center font-semibold">14X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right text-light-on-surface-variant dark:text-dark-on-surface-variant">1050</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center font-semibold">16X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right text-light-on-surface-variant dark:text-dark-on-surface-variant">725</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center font-semibold">12X8</td>
+                <td></td>
+              </tr>
+
+              <!-- FLOOR 34 -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">2</td>
+                <td class="sticky left-9 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface">34</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">175</td>
+                <td rowspan="5" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">22X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td rowspan="5" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">18X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td rowspan="5" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">16X8</td>
+                <!-- TX-4 -->
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">175</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">2450</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.088</td>
+                <td rowspan="4" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">22X8</td>
+                <!-- TX-5, TX-6, TX-7 -->
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td rowspan="5" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">14X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td rowspan="5" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">16X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td rowspan="5" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">12X8</td>
+                <td></td>
+              </tr>
+
+              <!-- FLOOR 33 -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">3</td>
+                <td class="sticky left-9 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface">33</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">175</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">2275</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.076</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td></td>
+              </tr>
+
+              <!-- FLOOR 32 -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">4</td>
+                <td class="sticky left-9 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface">32</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">2100</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.065</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td></td>
+              </tr>
+
+              <!-- FLOOR 31 -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">5</td>
+                <td class="sticky left-9 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface">31</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">2050</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.062</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td></td>
+              </tr>
+
+              <!-- FLOOR 30 (Manual Size Override on TX-4 in bold accent) -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">6</td>
+                <td class="sticky left-9 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface">30</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">175</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">2000</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric text-light-error dark:text-dark-error font-semibold" title="Exceeds 0.10 in.wg/100 ft limit">0.114</td>
+                <td rowspan="6" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint font-bold text-light-primary dark:text-dark-primary" title="Manual override">
+                  <span class="border-b-2 border-dotted border-light-error dark:border-dark-error">14X8</span>
+                </td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td></td>
+              </tr>
+
+              <!-- FLOOR 29 (Selected Range Start) -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">7</td>
+                <td class="sticky left-9 z-10 bg-light-selection-tint dark:bg-dark-selection-tint border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 text-light-primary dark:text-dark-primary font-semibold">29</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td rowspan="6" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">18X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td rowspan="6" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">14X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td rowspan="6" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">14X8</td>
+                <!-- TX-4 Selected Range Tint -->
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right bg-light-selection-tint dark:bg-dark-selection-tint">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">1825</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.095</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td rowspan="6" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">12X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td rowspan="6" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">14X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td rowspan="6" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">10X8</td>
+                <td></td>
+              </tr>
+
+              <!-- FLOOR 28 (Active Cell on TX-4 CFM with Orange Border + Fill Handle) -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">8</td>
+                <td class="sticky left-9 z-10 bg-light-selection-tint dark:bg-dark-selection-tint border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 text-light-primary dark:text-dark-primary font-semibold">28</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <!-- Active Cell with Accent Outline + Bottom-Right Fill Handle -->
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right bg-light-selection-tint dark:bg-dark-selection-tint relative outline outline-2 outline-accent -outline-offset-2 font-semibold text-light-on-surface dark:text-dark-on-surface">
+                  50
+                  <span class="w-2 h-2 bg-accent border border-light-surface-container-lowest dark:border-dark-surface-container-lowest absolute -bottom-1 -right-1 z-20 cursor-crosshair" title="Drag to fill"></span>
+                </td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">1775</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.090</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td></td>
+              </tr>
+
+              <!-- FLOOR 27 -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">9</td>
+                <td class="sticky left-9 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface">27</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">1725</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.085</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td></td>
+              </tr>
+
+              <!-- FLOOR 26 -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">10</td>
+                <td class="sticky left-9 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface">26</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">1675</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.080</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td></td>
+              </tr>
+
+              <!-- FLOOR 25 -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">11</td>
+                <td class="sticky left-9 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">1625</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.075</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td></td>
+              </tr>
+
+              <!-- FLOOR 24 -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">12</td>
+                <td class="sticky left-9 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface">24</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">1575</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.071</td>
+                <td rowspan="5" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">14X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td></td>
+              </tr>
+
+              <!-- FLOOR 23..15 condensed realistic rows -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">13</td>
+                <td class="sticky left-9 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface">23</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td rowspan="4" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">14X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td rowspan="4" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">12X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td rowspan="4" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">10X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">175</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">1525</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.068</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td rowspan="4" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">10X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td rowspan="4" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">12X8</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td rowspan="4" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">8X6</td>
+                <td></td>
+              </tr>
+
+              <!-- FLOOR 22 -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">14</td>
+                <td class="sticky left-9 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface">22</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">1350</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.056</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td></td>
+              </tr>
+
+              <!-- FLOOR 10 (N/A error example on TX-7) -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">26</td>
+                <td class="sticky left-9 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface">10</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">850</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.068</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right text-light-error dark:text-dark-error font-semibold">N/A</td>
+                <td></td>
+              </tr>
+
+              <!-- FLOOR 2 -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">34</td>
+                <td class="sticky left-9 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface">2</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">175</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.032</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td></td>
+              </tr>
+
+              <!-- FLOOR 1 -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">35</td>
+                <td class="sticky left-9 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface">1</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td rowspan="2" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">8X6</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td rowspan="2" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">8X6</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td rowspan="2" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">8X6</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">50</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">150</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.028</td>
+                <td rowspan="2" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">8X6</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td rowspan="2" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">8X6</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">25</td>
+                <td rowspan="2" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">8X6</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">—</td>
+                <td rowspan="2" onclick="openModal('modal-override-size')" class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center align-middle cursor-pointer hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint">8X6</td>
+                <td></td>
+              </tr>
+
+              <!-- CELLAR -->
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <td class="sticky left-0 z-10 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">36</td>
+                <td class="sticky left-9 z-10 bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-1 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">CELLAR</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">1050</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">—</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">—</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">100</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-ccfm">100</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right col-fric">0.019</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">—</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">—</td>
+                <td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-right">—</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right-side Properties Panel (~264px on small laptops, 300px on xl+, closable) -->
+      <aside id="properties-panel" class="w-[264px] xl:w-[300px] shrink-0 bg-light-surface-container-low dark:bg-dark-surface-container-low border-l border-light-outline-variant dark:border-dark-outline-variant flex flex-col">
+        <div class="flex items-center justify-between px-gutter-md xl:px-gutter-lg py-gutter-sm xl:py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+            <h2 class="font-headline text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Properties</h2>
+          </div>
+          <button type="button" onclick="togglePropsPanel()" aria-label="Close properties panel" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-gutter-md xl:p-gutter-lg flex flex-col gap-gutter-md">
+          <!-- Name & Load Summary -->
+          <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Shaft name</span>
+              <input type="text" value="TX-4" class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            </label>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2,450 CFM over 31 floors</p>
+          </div>
+
+          <!-- Inherited & Overridden Fields -->
+          <div class="flex flex-col gap-gutter-md">
+            <!-- Min width -->
+            <label class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface min-w-0" data-design-text-token="label-sm">Min width (in)</span>
+                <span class="px-1.5 py-0.5 rounded-xs bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-[10px] leading-none tracking-wider font-semibold uppercase shrink-0 whitespace-nowrap">SETTINGS VALUE</span>
+              </div>
+              <input type="text" value="6" class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            </label>
+
+            <!-- Friction limit -->
+            <label class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface min-w-0" data-design-text-token="label-sm">Friction limit (in.wg/100 ft)</span>
+                <span class="px-1.5 py-0.5 rounded-xs bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-[10px] leading-none tracking-wider font-semibold uppercase shrink-0 whitespace-nowrap">SETTINGS VALUE</span>
+              </div>
+              <input type="text" value="0.10" class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            </label>
+
+            <!-- Allowed overshoot -->
+            <label class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface min-w-0" data-design-text-token="label-sm">Allowed overshoot (%)</span>
+                <span class="px-1.5 py-0.5 rounded-xs bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-[10px] leading-none tracking-wider font-semibold uppercase shrink-0 whitespace-nowrap">SETTINGS VALUE</span>
+              </div>
+              <input type="text" value="10" class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            </label>
+
+            <!-- Duct heights allowed (OVERRIDDEN) -->
+            <label class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface min-w-0" data-design-text-token="label-sm">Duct heights allowed (in)</span>
+                <span class="px-1.5 py-0.5 rounded-xs bg-light-selection-tint dark:bg-dark-selection-tint text-light-primary dark:text-dark-primary border border-accent/30 font-label text-[10px] leading-none tracking-wider font-semibold uppercase shrink-0 whitespace-nowrap">✎ USER VALUE</span>
+              </div>
+              <input type="text" value="6, 8" class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-accent font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            </label>
+
+            <!-- Min CFM between size changes -->
+            <label class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface min-w-0" data-design-text-token="label-sm">Min CFM between changes</span>
+                <span class="px-1.5 py-0.5 rounded-xs bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-[10px] leading-none tracking-wider font-semibold uppercase shrink-0 whitespace-nowrap">SETTINGS VALUE</span>
+              </div>
+              <input type="text" value="150" class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            </label>
+          </div>
+
+          <!-- Order -->
+          <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Shaft order</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-accent font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">← Left</button>
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-accent font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Right →</button>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Reset overrides</button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Duplicate shaft</button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Remove from group</button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-error-container dark:hover:bg-dark-error-container font-label text-label-sm text-light-error dark:text-dark-error">Delete shaft</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- BOTTOM BAR: Google Sheets-style Sheet-Group Tabs -->
+    <footer class="sticky bottom-0 z-30 bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-md flex items-center justify-between h-8">
+      <div class="flex items-center h-full">
+        <div class="flex items-center gap-0.5 pr-gutter-sm">
+          <button type="button" title="Add sheet group" aria-label="Add sheet group" onclick="openModal('modal-sheet-group')" class="w-7 h-7 inline-flex items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[17px]">add</span>
+          </button>
+          <button type="button" title="Edit sheet group" aria-label="Edit sheet group" onclick="openModal('modal-sheet-group')" class="w-7 h-7 inline-flex items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px]">tune</span>
+          </button>
+        </div>
+        <button type="button" onclick="selectGroup(this)" class="h-full inline-flex items-center gap-1 px-gutter-md bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-primary dark:text-dark-primary border-x border-light-outline-variant dark:border-dark-outline-variant -mt-px pt-px font-mono text-mono-sm font-semibold">
+          <span data-design-text-token="mono-sm">SHEET 1 (8)</span>
+          <span class="material-symbols-outlined text-[16px] opacity-75">arrow_drop_down</span>
+        </button>
+        <button type="button" onclick="selectGroup(this)" class="h-full inline-flex items-center gap-1 px-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high border-r border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm transition-colors duration-state-change">
+          <span data-design-text-token="mono-sm">SHEET 2 (5)</span>
+        </button>
+      </div>
+      <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Chart sizing · 0.10 in.wg/100 ft</span>
+    </footer>
+  </div>
+
+  <!-- CONTEXT MENU: CELLS (hidden until right-click) -->
+  <div id="context-menu-cell" hidden class="fixed z-50 w-60 bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded shadow-sm py-1 text-body-sm">
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 flex items-center justify-between hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint text-light-on-surface dark:text-dark-on-surface"><span>Cut</span><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ctrl+X</span></button>
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 flex items-center justify-between hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint text-light-on-surface dark:text-dark-on-surface"><span>Copy</span><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ctrl+C</span></button>
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 flex items-center justify-between hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint text-light-on-surface dark:text-dark-on-surface"><span>Paste</span><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ctrl+V</span></button>
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 flex items-center justify-between hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint text-light-on-surface dark:text-dark-on-surface"><span>Clear</span><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Del</span></button>
+    <div class="my-1 border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 flex items-center justify-between hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint text-light-on-surface dark:text-dark-on-surface"><span>Fill down</span><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ctrl+D</span></button>
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 flex items-center justify-between hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint text-light-on-surface dark:text-dark-on-surface"><span>Fill right</span><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ctrl+R</span></button>
+    <div class="my-1 border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+    <button type="button" onclick="hideMenus(); openModal('modal-override-size')" class="w-full px-gutter-md py-1.5 text-left hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint text-light-primary dark:text-dark-primary font-semibold">Override size for these floors…</button>
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 text-left hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint text-light-on-surface dark:text-dark-on-surface">Reset sizes to automatic</button>
+    <div class="my-1 border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 text-left hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint text-light-on-surface dark:text-dark-on-surface">Insert floor above</button>
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 text-left hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint text-light-on-surface dark:text-dark-on-surface">Insert floor below</button>
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 text-left hover:bg-light-error-container dark:hover:bg-dark-error-container text-light-error dark:text-dark-error">Delete floor</button>
+    <div class="my-1 border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 text-left hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint text-light-on-surface dark:text-dark-on-surface">Shaft properties</button>
+  </div>
+
+  <!-- CONTEXT MENU: SHAFT HEADER (hidden until right-click) -->
+  <div id="context-menu-header" hidden class="fixed z-50 w-52 bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded shadow-sm py-1 text-body-sm">
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 text-left hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint text-light-on-surface dark:text-dark-on-surface">Properties</button>
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 text-left hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint text-light-on-surface dark:text-dark-on-surface">Select column</button>
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 text-left hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint text-light-on-surface dark:text-dark-on-surface">Duplicate shaft</button>
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 text-left hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint text-light-on-surface dark:text-dark-on-surface">Clear CFM</button>
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 text-left hover:bg-light-selection-tint dark:hover:bg-dark-selection-tint text-light-on-surface dark:text-dark-on-surface">Remove from group</button>
+    <div class="my-1 border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+    <button type="button" onclick="hideMenus()" class="w-full px-gutter-md py-1.5 text-left hover:bg-light-error-container dark:hover:bg-dark-error-container text-light-error dark:text-dark-error">Delete shaft</button>
+  </div>
+
+  <!-- MODAL 1: OVERRIDE SIZE DIALOG -->
+  <dialog id="modal-override-size" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-0 w-full max-w-lg text-light-on-surface dark:text-dark-on-surface backdrop:bg-black/40">
+    <header class="flex items-start justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div>
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Override size</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">TX-4 carries up to 850 CFM over the floors below</p>
+      </div>
+      <button type="button" onclick="closeModal('modal-override-size')" aria-label="Close dialog" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">From floor</span>
+          <select class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md">
+            <option>30</option><option>29</option><option>28</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">To floor</span>
+          <select class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md">
+            <option>25</option><option>26</option><option>27</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Custom duct size</span>
+        <input type="text" value="14X8" placeholder="10X, X8 or 14X8" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-accent font-mono text-mono-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+      </label>
+
+      <!-- 4 Small Stat Cards -->
+      <div class="grid grid-cols-4 gap-gutter-sm">
+        <div class="p-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Custom size</span>
+          <span class="font-mono text-mono-md font-semibold">14X8</span>
+        </div>
+        <div class="p-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Friction</span>
+          <span class="font-mono text-mono-md font-semibold">0.068 / 0.10</span>
+        </div>
+        <div class="p-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Velocity</span>
+          <span class="font-mono text-mono-md font-semibold">1,093 fpm</span>
+        </div>
+        <div class="p-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Eq. round</span>
+          <span class="font-mono text-mono-md font-semibold">11.4 in</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-body-sm">
+        <span class="text-light-primary dark:text-dark-primary font-semibold">Within friction limit and aspect ratio</span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Auto size: 14X8 at 0.068 in.wg/100ft</span>
+      </div>
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm px-gutter-lg py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+      <button type="button" onclick="closeModal('modal-override-size')" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">Cancel</button>
+      <button type="button" onclick="closeModal('modal-override-size'); showToast('Reverted to automatic sizing.')" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">Use auto</button>
+      <button type="button" onclick="closeModal('modal-override-size'); showToast('Applied 14X8 override to TX-4.')" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg">Apply</button>
+    </footer>
+  </dialog>
+
+  <!-- MODAL 2: PASTE FROM EXCEL -->
+  <dialog id="modal-paste-excel" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-0 w-full max-w-md text-light-on-surface dark:text-dark-on-surface backdrop:bg-black/40">
+    <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <h2 class="font-headline text-headline-md">Paste from Excel</h2>
+      <button type="button" onclick="closeModal('modal-paste-excel')" aria-label="Close dialog" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <textarea rows="6" placeholder="Paste tab-separated floor and CFM columns from Excel…" class="w-full p-gutter-sm rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"></textarea>
+      <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+        <input type="checkbox" class="rounded-xs border-light-outline-variant text-accent focus:ring-accent">
+        <span class="font-body text-body-sm">Replace the current sheet</span>
+      </label>
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm px-gutter-lg py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+      <button type="button" onclick="closeModal('modal-paste-excel')" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">Cancel</button>
+      <button type="button" onclick="closeModal('modal-paste-excel'); showToast('Imported schedule data.')" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg">Import</button>
+    </footer>
+  </dialog>
+
+  <!-- MODAL 3: SHEET GROUP DIALOG -->
+  <dialog id="modal-sheet-group" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-0 w-full max-w-md text-light-on-surface dark:text-dark-on-surface backdrop:bg-black/40">
+    <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <h2 class="font-headline text-headline-md">Edit sheet group</h2>
+      <button type="button" onclick="closeModal('modal-sheet-group')" aria-label="Close dialog" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Group name</span>
+        <input type="text" value="SHEET 1" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+      </label>
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Included shafts</span>
+        <div class="flex items-center gap-gutter-sm font-label text-label-sm text-light-primary dark:text-dark-primary">
+          <button type="button">Select all</button>
+          <span class="text-light-outline-variant">|</span>
+          <button type="button">None</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-gutter-sm font-mono text-mono-sm">
+        <label class="inline-flex items-center gap-gutter-xs"><input type="checkbox" checked class="rounded-xs text-accent"> TX-1</label>
+        <label class="inline-flex items-center gap-gutter-xs"><input type="checkbox" checked class="rounded-xs text-accent"> TX-2A</label>
+        <label class="inline-flex items-center gap-gutter-xs"><input type="checkbox" checked class="rounded-xs text-accent"> TX-2B</label>
+        <label class="inline-flex items-center gap-gutter-xs"><input type="checkbox" checked class="rounded-xs text-accent"> TX-3</label>
+        <label class="inline-flex items-center gap-gutter-xs"><input type="checkbox" checked class="rounded-xs text-accent"> TX-4</label>
+        <label class="inline-flex items-center gap-gutter-xs"><input type="checkbox" checked class="rounded-xs text-accent"> TX-5</label>
+        <label class="inline-flex items-center gap-gutter-xs"><input type="checkbox" checked class="rounded-xs text-accent"> TX-6</label>
+        <label class="inline-flex items-center gap-gutter-xs"><input type="checkbox" checked class="rounded-xs text-accent"> TX-7</label>
+        <label class="inline-flex items-center gap-gutter-xs"><input type="checkbox" class="rounded-xs text-accent"> TX-8A</label>
+      </div>
+    </div>
+    <footer class="flex items-center justify-between px-gutter-lg py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" onclick="closeModal('modal-sheet-group')" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-error dark:text-dark-error">Delete group</button>
+        <button type="button" onclick="closeModal('modal-sheet-group')" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Duplicate</button>
+      </div>
+      <button type="button" onclick="closeModal('modal-sheet-group')" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg">Done</button>
+    </footer>
+  </dialog>
+
+  <!-- FLOATING PANEL: DUCT SIZE CALCULATOR (Bottom-Right, ~900px wide, two columns) -->
+  <section id="calc-panel" hidden class="fixed bottom-12 right-4 z-40 w-[900px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-80px)] overflow-y-auto bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md shadow-sm">
+    <header class="flex items-center justify-between px-gutter-lg py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-2 h-2 rounded-full bg-accent"></span>
+        <h2 class="font-headline text-title-sm">Duct size calculator</h2>
+      </div>
+      <button type="button" onclick="toggleCalcPanel()" aria-label="Close calculator" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </header>
+    <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant dark:divide-dark-outline-variant">
+      <!-- Left: Check a duct -->
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-title-sm">Check a duct</h3>
+          <label class="inline-flex items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Airflow (CFM)</span>
+            <input type="text" value="850" class="w-24 px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-right tabular-nums">
+          </label>
+        </div>
+        <table class="w-full border border-light-outline-variant dark:border-dark-outline-variant border-collapse font-mono text-mono-sm tabular-nums">
+          <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <tr><th class="px-gutter-sm py-1 text-left font-label">Method</th><th class="px-gutter-sm py-1 text-center font-label">Size</th><th class="px-gutter-sm py-1 text-right font-label">Friction</th></tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant"><td class="px-gutter-sm py-1">Chart size</td><td class="px-gutter-sm py-1 text-center font-semibold">14X8</td><td class="px-gutter-sm py-1 text-right">0.068</td></tr>
+            <tr><td class="px-gutter-sm py-1">Calculator size</td><td class="px-gutter-sm py-1 text-center font-semibold">12X8</td><td class="px-gutter-sm py-1 text-right">0.094</td></tr>
+          </tbody>
+        </table>
+        <div>
+          <span class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-gutter-xs">More sizes close to the friction limit</span>
+          <table class="w-full border border-light-outline-variant dark:border-dark-outline-variant border-collapse font-mono text-mono-sm tabular-nums">
+            <tbody>
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant"><td class="px-gutter-sm py-1">16X6</td><td class="px-gutter-sm py-1 text-right">0.098 in.wg</td><td class="px-gutter-sm py-1 text-right">1,275 fpm</td></tr>
+              <tr><td class="px-gutter-sm py-1">10X10</td><td class="px-gutter-sm py-1 text-right">0.089 in.wg</td><td class="px-gutter-sm py-1 text-right">1,224 fpm</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm font-mono text-mono-sm">
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant"><span class="block font-label text-light-on-surface-variant dark:text-dark-on-surface-variant">Required round</span><span class="font-semibold">11.4 in</span></div>
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant"><span class="block font-label text-light-on-surface-variant dark:text-dark-on-surface-variant">Active velocity / fric</span><span class="font-semibold">1,093 fpm · 0.068</span></div>
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant"><span class="block font-label text-light-on-surface-variant dark:text-dark-on-surface-variant">Round flex</span><span class="font-semibold">12 in</span></div>
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant"><span class="block font-label text-light-on-surface-variant dark:text-dark-on-surface-variant">Round metal</span><span class="font-semibold">12 in</span></div>
+        </div>
+      </div>
+
+      <!-- Right: Calculator -->
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <h3 class="font-headline text-title-sm">Calculator</h3>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Flow rate (CFM)</span><input type="text" value="850" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums"></label>
+          <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Head loss (in.wg/100ft)</span><input type="text" value="0.10" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums"></label>
+          <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Width (in)</span><input type="text" value="14" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums"></label>
+          <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Calculated height (in)</span><input type="text" value="8" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-selection-tint dark:bg-dark-selection-tint border border-accent font-mono text-mono-md font-semibold tabular-nums"></label>
+        </div>
+        <div class="p-gutter-md rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-2 gap-gutter-sm font-mono text-mono-sm tabular-nums">
+          <div class="flex justify-between"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Eq. diameter</span><span>11.4 in</span></div>
+          <div class="flex justify-between"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Flow area</span><span>0.78 ft²</span></div>
+          <div class="flex justify-between"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Velocity</span><span>1,093 fpm</span></div>
+          <div class="flex justify-between"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Reynolds No.</span><span>1.04×10⁵</span></div>
+          <div class="flex justify-between"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Friction factor</span><span>0.0192</span></div>
+          <div class="flex justify-between"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Vel. pressure</span><span>0.074 in.wg</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZOOM PRESET DROPDOWN MENU -->
+  <div id="zoom-menu" hidden role="menu" aria-label="Zoom presets" class="fixed z-50 w-24 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant py-1 font-mono text-mono-sm tabular-nums">
+    <button type="button" role="menuitem" data-zoom="50" onclick="setSheetZoom(50)" class="w-full text-left px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">50%</button>
+    <button type="button" role="menuitem" data-zoom="75" onclick="setSheetZoom(75)" class="w-full text-left px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">75%</button>
+    <button type="button" role="menuitem" data-zoom="90" onclick="setSheetZoom(90)" class="w-full text-left px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">90%</button>
+    <button type="button" role="menuitem" data-zoom="100" onclick="setSheetZoom(100)" class="w-full text-left px-gutter-sm py-1 bg-light-selection-tint dark:bg-dark-selection-tint text-light-primary dark:text-dark-primary font-semibold transition-colors duration-state-change">100%</button>
+    <button type="button" role="menuitem" data-zoom="125" onclick="setSheetZoom(125)" class="w-full text-left px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">125%</button>
+    <button type="button" role="menuitem" data-zoom="150" onclick="setSheetZoom(150)" class="w-full text-left px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">150%</button>
+    <button type="button" role="menuitem" data-zoom="200" onclick="setSheetZoom(200)" class="w-full text-left px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">200%</button>
+  </div>
+
+  <!-- TOAST NOTIFICATION (Bottom-Centre) -->
+  <div id="toast" hidden class="fixed bottom-12 left-1/2 -translate-x-1/2 z-50 px-gutter-lg py-gutter-sm rounded bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface font-body text-body-sm flex items-center gap-gutter-sm border border-light-outline-variant dark:border-dark-outline-variant">
+    <span class="material-symbols-outlined text-[16px] text-accent">check_circle</span>
+    <span id="toast-msg">Copied. Paste into Excel with merged sizes.</span>
+  </div>
+
+  <script>
+    let currentSheetZoom = 100;
+    function setSheetZoom(pct) {
+      currentSheetZoom = Math.max(50, Math.min(200, pct));
+      const grid = document.getElementById('cfm-grid');
+      if (grid) grid.style.zoom = (currentSheetZoom / 100).toString();
+      const label = document.getElementById('sheet-zoom-label');
+      if (label) label.textContent = currentSheetZoom + '%';
+      const menu = document.getElementById('zoom-menu');
+      if (menu) {
+        menu.querySelectorAll('button[data-zoom]').forEach(item => {
+          const isActive = Number(item.getAttribute('data-zoom')) === currentSheetZoom;
+          item.className = isActive
+            ? 'w-full text-left px-gutter-sm py-1 bg-light-selection-tint dark:bg-dark-selection-tint text-light-primary dark:text-dark-primary font-semibold transition-colors duration-state-change'
+            : 'w-full text-left px-gutter-sm py-1 text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change';
+        });
+        menu.hidden = true;
+      }
+      const btn = document.getElementById('btn-sheet-zoom');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+    function stepSheetZoom(delta) {
+      setSheetZoom(currentSheetZoom + delta);
+    }
+    function toggleZoomMenu(e, btn) {
+      e.stopPropagation();
+      const menu = document.getElementById('zoom-menu');
+      const wasHidden = menu.hidden;
+      hideMenus();
+      if (wasHidden) {
+        const rect = btn.getBoundingClientRect();
+        menu.style.left = Math.min(rect.left, window.innerWidth - 104) + 'px';
+        menu.style.top = (rect.bottom + 4) + 'px';
+        menu.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+    function togglePropsPanel() {
+      const panel = document.getElementById('properties-panel');
+      panel.hidden = !panel.hidden;
+    }
+    function toggleCalcPanel() {
+      const panel = document.getElementById('calc-panel');
+      panel.hidden = !panel.hidden;
+    }
+    function toggleGridCol(col, btn) {
+      const checked = btn.getAttribute('aria-checked') === 'true';
+      btn.setAttribute('aria-checked', String(!checked));
+      btn.classList.toggle('bg-accent', !checked);
+      btn.classList.toggle('bg-light-surface-container-highest', checked);
+      const knob = btn.querySelector('span');
+      knob.classList.toggle('translate-x-3.5', !checked);
+      knob.classList.toggle('translate-x-0.5', checked);
+      document.querySelectorAll('.col-' + col).forEach(el => {
+        el.hidden = checked;
+      });
+      const hdr = document.getElementById('hdr-tx4');
+      const ccfmOn = document.getElementById('toggle-ccfm').getAttribute('aria-checked') === 'true';
+      const fricOn = document.getElementById('toggle-fric').getAttribute('aria-checked') === 'true';
+      hdr.colSpan = 2 + (ccfmOn ? 1 : 0) + (fricOn ? 1 : 0);
+    }
+    function setSizingMethod(method) {
+      const chartBtn = document.getElementById('btn-method-chart');
+      const calcBtn = document.getElementById('btn-method-calc');
+      if (method === 'chart') {
+        chartBtn.className = 'px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change';
+        calcBtn.className = 'px-gutter-sm py-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change';
+      } else {
+        calcBtn.className = 'px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change';
+        chartBtn.className = 'px-gutter-sm py-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change';
+      }
+    }
+    function openModal(id) {
+      document.getElementById(id).showModal();
+    }
+    function closeModal(id) {
+      document.getElementById(id).close();
+    }
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.hidden = false;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { toast.hidden = true; }, 2800);
+    }
+    function hideMenus() {
+      document.getElementById('context-menu-cell').hidden = true;
+      document.getElementById('context-menu-header').hidden = true;
+      const zoomMenu = document.getElementById('zoom-menu');
+      if (zoomMenu) zoomMenu.hidden = true;
+      const zoomBtn = document.getElementById('btn-sheet-zoom');
+      if (zoomBtn) zoomBtn.setAttribute('aria-expanded', 'false');
+    }
+    function openCellMenu(e) {
+      e.preventDefault();
+      hideMenus();
+      const menu = document.getElementById('context-menu-cell');
+      menu.style.left = Math.min(e.clientX, window.innerWidth - 250) + 'px';
+      menu.style.top = Math.min(e.clientY, window.innerHeight - 320) + 'px';
+      menu.hidden = false;
+    }
+    function openHeaderMenu(e, shaft) {
+      e.preventDefault();
+      hideMenus();
+      const menu = document.getElementById('context-menu-header');
+      menu.style.left = Math.min(e.clientX, window.innerWidth - 220) + 'px';
+      menu.style.top = Math.min(e.clientY, window.innerHeight - 240) + 'px';
+      menu.hidden = false;
+    }
+    function selectGroup(btn) {
+      btn.parentElement.querySelectorAll('button[onclick^="selectGroup"]').forEach(b => {
+        b.className = 'h-full inline-flex items-center gap-1 px-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high border-r border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm transition-colors duration-state-change';
+        const caret = b.querySelector('.tab-caret');
+        if (caret) caret.remove();
+      });
+      btn.className = 'h-full inline-flex items-center gap-1 px-gutter-md bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-primary dark:text-dark-primary border-x border-light-outline-variant dark:border-dark-outline-variant -mt-px pt-px font-mono text-mono-sm font-semibold';
+      if (!btn.querySelector('.tab-caret')) {
+        const icon = document.createElement('span');
+        icon.className = 'material-symbols-outlined text-[16px] opacity-75 tab-caret';
+        icon.textContent = 'arrow_drop_down';
+        btn.appendChild(icon);
+      }
+    }
+    document.addEventListener('click', () => hideMenus());
+  </script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Shaft CFM Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="../../fonts/fonts.css" rel="stylesheet">
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- TOP RIBBON (Identical Shell) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex items-center justify-between gap-gutter-md xl:gap-gutter-lg px-gutter-md xl:px-gutter-lg py-1.5 xl:py-gutter-sm">
+        <div class="flex items-center gap-gutter-sm xl:gap-gutter-md min-w-0">
+          <div class="w-8 h-8 rounded bg-accent flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[18px] text-light-on-primary">air</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <input type="text" value="TOWER A – TOILET EXHAUST" aria-label="Project name" class="bg-transparent border border-transparent hover:border-light-outline-variant dark:hover:border-dark-outline-variant focus:border-accent rounded-xs px-gutter-xs py-0 font-headline text-title-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-accent w-52 xl:w-64">
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="body-sm">13 of 13 shafts · 34 floors</span>
+          </div>
+        </div>
+        <nav aria-label="Primary pages" class="flex items-center gap-gutter-xs shrink-0">
+          <a href="../sheet/Sheet.html" class="px-gutter-sm xl:px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sheet</span>
+          </a>
+          <a href="../floors/Floors.html" class="px-gutter-sm xl:px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Floors</span>
+          </a>
+          <a href="../chart/Chart.html" class="px-gutter-sm xl:px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Chart</span>
+          </a>
+          <a href="../settings/Settings.html" aria-current="page" class="px-gutter-sm xl:px-gutter-md py-gutter-xs rounded-sm bg-light-selection-tint dark:bg-dark-selection-tint text-light-primary dark:text-dark-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Row 2: Pill Toolbar -->
+      <div class="flex items-center justify-between gap-gutter-sm px-gutter-md xl:px-gutter-lg py-gutter-xs bg-light-surface dark:bg-dark-surface overflow-x-auto">
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+          <button type="button" title="Open project" aria-label="Open project" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">folder_open</span></button>
+          <button type="button" title="Save project" aria-label="Save project" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">save</span></button>
+          <button type="button" title="Paste from Excel" aria-label="Paste from Excel" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">table_view</span></button>
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+          <button type="button" title="Cut" aria-label="Cut" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">content_cut</span></button>
+          <button type="button" title="Copy" aria-label="Copy" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">content_copy</span></button>
+          <button type="button" title="Paste" aria-label="Paste" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">content_paste</span></button>
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+          <button type="button" title="Clear" aria-label="Clear" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">backspace</span></button>
+          <button type="button" title="Fill down" aria-label="Fill down" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">south</span></button>
+          <button type="button" title="Fill right" aria-label="Fill right" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">east</span></button>
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+          <button type="button" title="Override size" aria-label="Override size" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">straighten</span></button>
+          <div class="inline-flex items-center bg-light-surface-container dark:bg-dark-surface-container-high rounded-full p-0.5 border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Chart</span>
+            <span class="px-gutter-sm py-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Calc</span>
+          </div>
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+          <button type="button" title="Add shaft" aria-label="Add shaft" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">view_column</span></button>
+          <button type="button" title="Insert floor" aria-label="Insert floor" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">add_row_below</span></button>
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs">Cumulative CFM</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs">Friction</span>
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+          <button type="button" title="Copy for Excel" aria-label="Copy for Excel" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">ios_share</span></button>
+          <button type="button" title="Duct calculator" aria-label="Duct calculator" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">calculate</span></button>
+        </div>
+
+        <button type="button" onclick="document.documentElement.classList.toggle('dark')" title="Toggle light / dark mode" aria-label="Toggle light or dark mode" class="w-7 h-7 inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-[16px] dark:hidden">dark_mode</span>
+          <span class="material-symbols-outlined text-[16px] hidden dark:inline-block">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT: 3-COLUMN MASONRY OF SETTINGS CARDS -->
+    <main class="flex-1 p-gutter-md xl:p-gutter-xl max-w-[1440px] w-full mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md xl:gap-gutter-lg items-start">
+
+        <!-- Column 1 -->
+        <div class="flex flex-col gap-gutter-md xl:gap-gutter-lg min-w-0">
+          <!-- Sizing method -->
+          <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md xl:p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-accent"></span>
+              <h2 class="font-headline text-title-sm">Sizing method</h2>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0">
+                <p class="font-label text-label-lg">Active engine</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Lookup table or Darcy-Weisbach formula</p>
+              </div>
+              <div class="inline-flex shrink-0 bg-light-surface-container dark:bg-dark-surface-container rounded-sm p-0.5 border border-light-outline-variant dark:border-dark-outline-variant">
+                <button type="button" class="px-gutter-sm py-1 rounded-xs bg-light-primary text-light-on-primary font-label text-label-sm">Chart</button>
+                <button type="button" class="px-gutter-sm py-1 rounded-xs text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Calculator</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Duct size rules -->
+          <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md xl:p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-accent"></span>
+              <h2 class="font-headline text-title-sm">Duct size rules</h2>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0"><p class="font-label text-label-lg">Friction limit</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Max in.wg per 100 ft</p></div>
+              <input type="text" value="0.10" class="w-20 shrink-0 px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-right tabular-nums">
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0"><p class="font-label text-label-lg">Allowed overshoot</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Percentage over chart limit</p></div>
+              <input type="text" value="10%" class="w-20 shrink-0 px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-right tabular-nums">
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0"><p class="font-label text-label-lg">Duct heights</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Default allowed heights (in)</p></div>
+              <input type="text" value="6, 8, 10" class="w-28 shrink-0 px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-right">
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0"><p class="font-label text-label-lg">Minimum width</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Smallest duct dimension (in)</p></div>
+              <input type="text" value="6" class="w-20 shrink-0 px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-right tabular-nums">
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0"><p class="font-label text-label-lg">Round override sizes up to even inches</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Snap custom widths to 2" steps</p></div>
+              <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-4 w-7 shrink-0 items-center rounded-full bg-accent"><span class="inline-block h-3 w-3 translate-x-3.5 rounded-full bg-light-surface-container-lowest"></span></button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="flex flex-col gap-gutter-md xl:gap-gutter-lg min-w-0">
+          <!-- Size continuity -->
+          <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md xl:p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-accent"></span>
+              <h2 class="font-headline text-title-sm">Size continuity</h2>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0"><p class="font-label text-label-lg">Max aspect ratio</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Width-to-height ceiling</p></div>
+              <input type="text" value="4.0" class="w-20 shrink-0 px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-right tabular-nums">
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0"><p class="font-label text-label-lg">Minimum CFM between size changes</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Prevent frequent riser transitions</p></div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <input type="text" value="150" class="w-16 px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-right tabular-nums">
+                <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-4 w-7 shrink-0 items-center rounded-full bg-accent"><span class="inline-block h-3 w-3 translate-x-3.5 rounded-full bg-light-surface-container-lowest"></span></button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0"><p class="font-label text-label-lg">Last floors may use the overshoot</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Top/bottom floor count</p></div>
+              <input type="text" value="2" class="w-20 shrink-0 px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-right tabular-nums">
+            </div>
+          </article>
+
+          <!-- Calculator -->
+          <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md xl:p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-accent"></span>
+              <h2 class="font-headline text-title-sm">Calculator</h2>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0"><p class="font-label text-label-lg">Max velocity (fpm)</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Upper airspeed threshold</p></div>
+              <input type="text" value="1,800" class="w-24 shrink-0 px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-right tabular-nums">
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0"><p class="font-label text-label-lg">Width step (in)</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Increment for calculated ducts</p></div>
+              <input type="text" value="2" class="w-20 shrink-0 px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-right tabular-nums">
+            </div>
+          </article>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="flex flex-col gap-gutter-md xl:gap-gutter-lg min-w-0">
+          <!-- Sheet layout -->
+          <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md xl:p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-accent"></span>
+              <h2 class="font-headline text-title-sm">Sheet layout</h2>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0"><p class="font-label text-label-lg">Airflow direction</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cumulative sum orientation</p></div>
+              <select class="shrink-0 px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm">
+                <option>Roof / exhaust</option>
+                <option>Bottom / supply</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0"><p class="font-label text-label-lg">Column letters &amp; row numbers</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Show Excel-style grid indices</p></div>
+              <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-4 w-7 shrink-0 items-center rounded-full bg-accent"><span class="inline-block h-3 w-3 translate-x-3.5 rounded-full bg-light-surface-container-lowest"></span></button>
+            </div>
+          </article>
+
+          <!-- Excel copy colours -->
+          <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md xl:p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-accent"></span>
+                <h2 class="font-headline text-title-sm">Excel copy colours</h2>
+              </div>
+              <button type="button" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Reset</button>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0"><p class="font-label text-label-lg">Floor panel colour</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Frozen floor column fill</p></div>
+              <span class="w-7 h-7 shrink-0 rounded-sm bg-light-surface-container-high border border-light-outline-variant inline-block"></span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0"><p class="font-label text-label-lg">Alternating shaft colours</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Header tint cycle</p></div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="w-6 h-6 rounded-sm bg-light-surface-container border border-light-outline-variant inline-block"></span>
+                <span class="w-6 h-6 rounded-sm bg-light-selection-tint border border-light-outline-variant inline-block"></span>
+                <button type="button" aria-label="Add swatch" class="w-6 h-6 rounded-sm border border-light-outline-variant text-light-on-surface-variant flex items-center justify-center">+</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Saved data -->
+          <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md xl:p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-accent"></span>
+              <h2 class="font-headline text-title-sm">Saved data</h2>
+            </header>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-accent font-label text-label-sm">Save project</button>
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-accent font-label text-label-sm">Open project</button>
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-error-container font-label text-label-sm text-light-error dark:text-dark-error">Clear all CFM</button>
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-error-container font-label text-label-sm text-light-error dark:text-dark-error">New project</button>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- BOTTOM BAR -->
+    <footer class="sticky bottom-0 z-30 bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-md flex items-center justify-between h-8">
+      <div class="flex items-center h-full">
+        <div class="flex items-center gap-0.5 pr-gutter-sm">
+          <button type="button" aria-label="Add sheet group" class="w-7 h-7 inline-flex items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change"><span class="material-symbols-outlined text-[17px]">add</span></button>
+          <button type="button" aria-label="Edit sheet group" class="w-7 h-7 inline-flex items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change"><span class="material-symbols-outlined text-[15px]">tune</span></button>
+        </div>
+        <button type="button" class="h-full inline-flex items-center gap-1 px-gutter-md bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-primary dark:text-dark-primary border-x border-light-outline-variant dark:border-dark-outline-variant -mt-px pt-px font-mono text-mono-sm font-semibold">
+          <span>SHEET 1 (8)</span>
+          <span class="material-symbols-outlined text-[16px] opacity-75">arrow_drop_down</span>
+        </button>
+        <button type="button" class="h-full inline-flex items-center gap-1 px-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high border-r border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm transition-colors duration-state-change">SHEET 2 (5)</button>
+      </div>
+      <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Auto-saved · Local storage</span>
+    </footer>
+  </div>
+</body>
+</html>

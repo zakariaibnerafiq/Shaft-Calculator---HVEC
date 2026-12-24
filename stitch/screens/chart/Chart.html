@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chart — Shaft CFM Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="../../fonts/fonts.css" rel="stylesheet">
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- TOP RIBBON (Identical Shell) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex items-center justify-between gap-gutter-md xl:gap-gutter-lg px-gutter-md xl:px-gutter-lg py-1.5 xl:py-gutter-sm">
+        <div class="flex items-center gap-gutter-sm xl:gap-gutter-md min-w-0">
+          <div class="w-8 h-8 rounded bg-accent flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[18px] text-light-on-primary">air</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <input type="text" value="TOWER A – TOILET EXHAUST" aria-label="Project name" class="bg-transparent border border-transparent hover:border-light-outline-variant dark:hover:border-dark-outline-variant focus:border-accent rounded-xs px-gutter-xs py-0 font-headline text-title-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-accent w-52 xl:w-64">
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="body-sm">13 of 13 shafts · 34 floors</span>
+          </div>
+        </div>
+        <nav aria-label="Primary pages" class="flex items-center gap-gutter-xs shrink-0">
+          <a href="../sheet/Sheet.html" class="px-gutter-sm xl:px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sheet</span>
+          </a>
+          <a href="../floors/Floors.html" class="px-gutter-sm xl:px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Floors</span>
+          </a>
+          <a href="../chart/Chart.html" aria-current="page" class="px-gutter-sm xl:px-gutter-md py-gutter-xs rounded-sm bg-light-selection-tint dark:bg-dark-selection-tint text-light-primary dark:text-dark-primary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Chart</span>
+          </a>
+          <a href="../settings/Settings.html" class="px-gutter-sm xl:px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Row 2: Pill Toolbar -->
+      <div class="flex items-center justify-between gap-gutter-sm px-gutter-md xl:px-gutter-lg py-gutter-xs bg-light-surface dark:bg-dark-surface overflow-x-auto">
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+          <button type="button" title="Open project" aria-label="Open project" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">folder_open</span></button>
+          <button type="button" title="Save project" aria-label="Save project" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">save</span></button>
+          <button type="button" title="Paste from Excel" aria-label="Paste from Excel" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">table_view</span></button>
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+          <button type="button" title="Cut" aria-label="Cut" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">content_cut</span></button>
+          <button type="button" title="Copy" aria-label="Copy" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">content_copy</span></button>
+          <button type="button" title="Paste" aria-label="Paste" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">content_paste</span></button>
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+          <button type="button" title="Clear" aria-label="Clear" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">backspace</span></button>
+          <button type="button" title="Fill down" aria-label="Fill down" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">south</span></button>
+          <button type="button" title="Fill right" aria-label="Fill right" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">east</span></button>
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+          <button type="button" title="Override size" aria-label="Override size" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">straighten</span></button>
+          <div class="inline-flex items-center bg-light-surface-container dark:bg-dark-surface-container-high rounded-full p-0.5 border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Chart</span>
+            <span class="px-gutter-sm py-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Calc</span>
+          </div>
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+          <button type="button" title="Add shaft" aria-label="Add shaft" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">view_column</span></button>
+          <button type="button" title="Insert floor" aria-label="Insert floor" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">add_row_below</span></button>
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs">Cumulative CFM</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs">Friction</span>
+          <span class="w-px h-4 bg-light-outline-variant dark:bg-dark-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+          <button type="button" title="Copy for Excel" aria-label="Copy for Excel" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">ios_share</span></button>
+          <button type="button" title="Duct calculator" aria-label="Duct calculator" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[17px]">calculate</span></button>
+        </div>
+
+        <button type="button" onclick="document.documentElement.classList.toggle('dark')" title="Toggle light / dark mode" aria-label="Toggle light or dark mode" class="w-7 h-7 inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-[16px] dark:hidden">dark_mode</span>
+          <span class="material-symbols-outlined text-[16px] hidden dark:inline-block">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT: 3:1 SPLIT -->
+    <main class="flex-1 p-gutter-md xl:p-gutter-xl max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 xl:grid-cols-4 gap-gutter-md xl:gap-gutter-xl items-start">
+
+      <!-- Left (3 cols): Editable Sizing Chart Spreadsheet -->
+      <section class="lg:col-span-8 xl:col-span-3 min-w-0 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md overflow-hidden">
+        <header class="px-gutter-md xl:px-gutter-lg py-gutter-sm xl:py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            <h1 class="font-headline text-headline-md" data-design-text-token="headline-md">Duct sizing chart</h1>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Orange underline indicates allowed heights in Settings</span>
+        </header>
+
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse font-mono text-mono-sm tabular-nums text-right">
+            <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <th rowspan="2" class="w-9 px-gutter-xs py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center text-light-on-surface-variant dark:text-dark-on-surface-variant">#</th>
+                <th colspan="2" class="px-gutter-sm py-1.5 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">
+                  <div class="inline-flex items-center gap-gutter-xs"><span class="font-semibold">2.5"</span><button type="button" aria-label="Remove 2.5" class="text-light-on-surface-variant hover:text-light-error">×</button></div>
+                </th>
+                <th colspan="2" class="px-gutter-sm py-1.5 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">
+                  <div class="inline-flex items-center gap-gutter-xs"><span class="font-semibold">4"</span><button type="button" aria-label="Remove 4" class="text-light-on-surface-variant hover:text-light-error">×</button></div>
+                </th>
+                <th colspan="2" class="px-gutter-sm py-1.5 border-r border-light-outline-variant dark:border-dark-outline-variant text-center border-b-2 border-b-accent bg-light-selection-tint dark:bg-dark-selection-tint text-light-primary dark:text-dark-primary">
+                  <div class="inline-flex items-center gap-gutter-xs"><span class="font-semibold">6"</span><button type="button" aria-label="Remove 6" class="hover:text-light-error">×</button></div>
+                </th>
+                <th colspan="2" class="px-gutter-sm py-1.5 border-r border-light-outline-variant dark:border-dark-outline-variant text-center border-b-2 border-b-accent bg-light-selection-tint dark:bg-dark-selection-tint text-light-primary dark:text-dark-primary">
+                  <div class="inline-flex items-center gap-gutter-xs"><span class="font-semibold">8"</span><button type="button" aria-label="Remove 8" class="hover:text-light-error">×</button></div>
+                </th>
+                <th colspan="2" class="px-gutter-sm py-1.5 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">
+                  <div class="inline-flex items-center gap-gutter-xs"><span class="font-semibold">10"</span><button type="button" aria-label="Remove 10" class="text-light-on-surface-variant hover:text-light-error">×</button></div>
+                </th>
+                <th colspan="2" class="px-gutter-sm py-1.5 text-center">
+                  <div class="inline-flex items-center gap-gutter-xs"><span class="font-semibold">12"</span><button type="button" aria-label="Remove 12" class="text-light-on-surface-variant hover:text-light-error">×</button></div>
+                </th>
+              </tr>
+              <tr class="text-light-on-surface-variant dark:text-dark-on-surface-variant font-label">
+                <th class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">CFM</th>
+                <th class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">WIDTH</th>
+                <th class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">CFM</th>
+                <th class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">WIDTH</th>
+                <th class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">CFM</th>
+                <th class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">WIDTH</th>
+                <th class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">CFM</th>
+                <th class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">WIDTH</th>
+                <th class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">CFM</th>
+                <th class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">WIDTH</th>
+                <th class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">CFM</th>
+                <th class="px-gutter-sm py-1 text-center">WIDTH</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <tr><td class="bg-light-surface-container-low dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center py-1 text-light-on-surface-variant">1</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">45</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">6</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">95</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">6</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">175</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">6</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">260</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">6</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">380</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">6</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">510</td><td class="px-gutter-sm py-1 text-center">6</td></tr>
+              <tr><td class="bg-light-surface-container-low dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center py-1 text-light-on-surface-variant">2</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">70</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">8</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">145</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">8</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">260</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">8</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">410</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">8</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">580</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">8</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">790</td><td class="px-gutter-sm py-1 text-center">8</td></tr>
+              <tr><td class="bg-light-surface-container-low dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center py-1 text-light-on-surface-variant">3</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">95</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">10</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">205</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">10</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">365</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">10</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">575</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">10</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">820</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">10</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">1,120</td><td class="px-gutter-sm py-1 text-center">10</td></tr>
+              <tr><td class="bg-light-surface-container-low dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center py-1 text-light-on-surface-variant">4</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">125</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">12</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">270</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">12</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">480</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">12</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">750</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">12</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">1,080</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">12</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">1,460</td><td class="px-gutter-sm py-1 text-center">12</td></tr>
+              <tr><td class="bg-light-surface-container-low dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center py-1 text-light-on-surface-variant">5</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">155</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">14</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">340</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">14</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">600</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">14</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">950</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">14</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">1,350</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">14</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">1,840</td><td class="px-gutter-sm py-1 text-center">14</td></tr>
+              <tr><td class="bg-light-surface-container-low dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center py-1 text-light-on-surface-variant">6</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">185</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">16</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">410</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">16</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">730</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">16</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">1,160</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">16</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">1,650</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">16</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">2,240</td><td class="px-gutter-sm py-1 text-center">16</td></tr>
+              <tr><td class="bg-light-surface-container-low dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center py-1 text-light-on-surface-variant">7</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">215</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">18</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">485</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">18</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">870</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">18</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">1,400</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">18</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">1,980</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">18</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">2,680</td><td class="px-gutter-sm py-1 text-center">18</td></tr>
+              <tr><td class="bg-light-surface-container-low dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center py-1 text-light-on-surface-variant">8</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">250</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">20</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">565</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">20</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">1,020</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">20</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">1,650</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">20</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">2,320</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">20</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">3,140</td><td class="px-gutter-sm py-1 text-center">20</td></tr>
+              <tr><td class="bg-light-surface-container-low dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center py-1 text-light-on-surface-variant">9</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">285</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">22</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">650</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">22</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">1,170</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">22</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">1,920</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">22</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">2,690</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">22</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">3,620</td><td class="px-gutter-sm py-1 text-center">22</td></tr>
+              <tr><td class="bg-light-surface-container-low dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center py-1 text-light-on-surface-variant">10</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">320</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">24</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">740</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">24</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">1,330</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">24</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">2,200</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">24</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">3,080</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">24</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">4,140</td><td class="px-gutter-sm py-1 text-center">24</td></tr>
+              <tr><td class="bg-light-surface-container-low dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center py-1 text-light-on-surface-variant">11</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">360</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">26</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">830</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">26</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">1,500</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">26</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">2,480</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">26</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">3,480</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">26</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">4,680</td><td class="px-gutter-sm py-1 text-center">26</td></tr>
+              <tr><td class="bg-light-surface-container-low dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant text-center py-1 text-light-on-surface-variant">12</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">400</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">28</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">920</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">28</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">1,680</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">28</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">2,780</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">28</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">3,900</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant text-center">28</td><td class="px-gutter-sm py-1 border-r border-light-outline-variant dark:border-dark-outline-variant">5,240</td><td class="px-gutter-sm py-1 text-center">28</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Right Column (1 col): Stacked Reference & Action Cards -->
+      <div class="lg:col-span-4 xl:col-span-1 min-w-0 flex flex-col gap-gutter-md xl:gap-gutter-lg">
+        <!-- Duct heights -->
+        <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md xl:p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            <h2 class="font-headline text-title-sm">Duct heights</h2>
+          </header>
+          <div class="flex gap-gutter-xs">
+            <input type="text" placeholder="e.g. 14" class="flex-1 min-w-0 px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md">
+            <button type="button" class="shrink-0 px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Add</button>
+          </div>
+          <button type="button" class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-accent font-label text-label-sm">Reset to field chart</button>
+        </article>
+
+        <!-- How the chart is used -->
+        <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md xl:p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            <h2 class="font-headline text-title-sm">How the chart is used</h2>
+          </header>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed">
+            For each cumulative airflow, the tracker scans allowed duct heights and selects the smallest width whose chart CFM meets the load within the allowed overshoot %.
+          </p>
+        </article>
+
+        <!-- Round duct estimate -->
+        <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md xl:p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            <h2 class="font-headline text-title-sm">Round duct estimate</h2>
+          </header>
+          <div class="grid grid-cols-2 gap-gutter-sm font-mono text-mono-sm tabular-nums">
+            <div>
+              <span class="block font-label text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Flexible duct</span>
+              <table class="w-full border border-light-outline-variant dark:border-dark-outline-variant border-collapse">
+                <tbody>
+                  <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant"><td class="px-1.5 py-0.5">6"</td><td class="px-1.5 py-0.5 text-right">85</td></tr>
+                  <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant"><td class="px-1.5 py-0.5">8"</td><td class="px-1.5 py-0.5 text-right">190</td></tr>
+                  <tr><td class="px-1.5 py-0.5">10"</td><td class="px-1.5 py-0.5 text-right">350</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <span class="block font-label text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Round metal</span>
+              <table class="w-full border border-light-outline-variant dark:border-dark-outline-variant border-collapse">
+                <tbody>
+                  <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant"><td class="px-1.5 py-0.5">6"</td><td class="px-1.5 py-0.5 text-right">110</td></tr>
+                  <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant"><td class="px-1.5 py-0.5">8"</td><td class="px-1.5 py-0.5 text-right">250</td></tr>
+                  <tr><td class="px-1.5 py-0.5">10"</td><td class="px-1.5 py-0.5 text-right">460</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- Notice when sizing is set to Calculator -->
+        <div class="p-gutter-md rounded-md bg-light-selection-tint dark:bg-dark-selection-tint border border-accent/40 flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary shrink-0">info</span>
+          <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+            When sizing is set to <strong>Calculator</strong>, this chart is bypassed in favour of Darcy-Weisbach friction calculations.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- BOTTOM BAR -->
+    <footer class="sticky bottom-0 z-30 bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-md flex items-center justify-between h-8">
+      <div class="flex items-center h-full">
+        <div class="flex items-center gap-0.5 pr-gutter-sm">
+          <button type="button" aria-label="Add sheet group" class="w-7 h-7 inline-flex items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change"><span class="material-symbols-outlined text-[17px]">add</span></button>
+          <button type="button" aria-label="Edit sheet group" class="w-7 h-7 inline-flex items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change"><span class="material-symbols-outlined text-[15px]">tune</span></button>
+        </div>
+        <button type="button" class="h-full inline-flex items-center gap-1 px-gutter-md bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-primary dark:text-dark-primary border-x border-light-outline-variant dark:border-dark-outline-variant -mt-px pt-px font-mono text-mono-sm font-semibold">
+          <span>SHEET 1 (8)</span>
+          <span class="material-symbols-outlined text-[16px] opacity-75">arrow_drop_down</span>
+        </button>
+        <button type="button" class="h-full inline-flex items-center gap-1 px-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high border-r border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm transition-colors duration-state-change">SHEET 2 (5)</button>
+      </div>
+      <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">6 duct heights · 0.10 in.wg/100 ft</span>
+    </footer>
+  </div>
+</body>
+</html>

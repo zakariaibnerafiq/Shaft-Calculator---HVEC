@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Material Symbols, bundled locally (the variable font, so weight and fill can change) */
+@font-face {
+  font-family: 'Material Symbols Outlined'; font-style: normal; font-weight: 100 700; font-display: block;
+  src: url('./assets/fonts/material-symbols-outlined.woff2') format('woff2');
+}
+
+/* ---- theme tokens, as "r g b" for Tailwind alpha. Palette: html[data-palette] (nord when unset); mode: html[data-theme], else the system ---- */
+:root, :root[data-palette="nord"], button[data-palette="nord"] {
+  color-scheme: light; --shadow: 0 4px 16px rgba(0, 0, 0, .08);
+  --c-primary: 67 100 142;
+  --c-on-primary: 255 255 255;
+  --c-error: 168 59 70;
+  --c-error-container: 247 223 226;
+  --c-on-error-container: 105 29 37;
+  --c-background: 236 239 244;
+  --c-surface: 247 249 252;
+  --c-surface-container-lowest: 255 255 255;
+  --c-surface-container-low: 242 245 249;
+  --c-surface-container: 229 233 240;
+  --c-surface-container-high: 220 226 236;
+  --c-surface-container-highest: 216 222 233;
+  --c-on-surface: 46 52 64;
+  --c-on-surface-variant: 76 86 106;
+  --c-outline: 100 112 135;
+  --c-outline-variant: 216 222 233;
+  --c-selection-tint: 232 240 248;
+  --c-inverse-surface: 46 52 64;
+  --c-inverse-on-surface: 236 239 244;
+  --c-card: 255 255 255;
+  --c-field: 255 255 255;
+  --c-menu: 255 255 255;
+  --c-sub: 242 245 249;
+  --c-tip: 46 52 64;
+  --c-on-tip: 236 239 244;
+  --c-tip-edge: 46 52 64;
+  --c-accent: 94 129 172;
+  --c-accent-hover: 76 107 145;
+  --c-btn-primary: 67 100 142;
+}
+:root:not([data-palette])[data-theme="dark"], :root[data-palette="nord"][data-theme="dark"] {
+  color-scheme: dark; --shadow: 0 4px 16px rgba(0, 0, 0, .35);
+  --c-primary: 136 192 208;
+  --c-on-primary: 46 52 64;
+  --c-error: 249 176 184;
+  --c-error-container: 86 45 52;
+  --c-on-error-container: 247 223 226;
+  --c-background: 36 41 51;
+  --c-surface: 46 52 64;
+  --c-surface-container-lowest: 36 41 51;
+  --c-surface-container-low: 46 52 64;
+  --c-surface-container: 59 66 82;
+  --c-surface-container-high: 67 76 94;
+  --c-surface-container-highest: 76 86 106;
+  --c-on-surface: 236 239 244;
+  --c-on-surface-variant: 200 208 223;
+  --c-outline: 154 165 184;
+  --c-outline-variant: 67 76 94;
+  --c-selection-tint: 51 65 84;
+  --c-inverse-surface: 236 239 244;
+  --c-inverse-on-surface: 46 52 64;
+  --c-card: 46 52 64;
+  --c-field: 59 66 82;
+  --c-menu: 67 76 94;
+  --c-sub: 59 66 82;
+  --c-tip: 76 86 106;
+  --c-on-tip: 236 239 244;
+  --c-tip-edge: 91 101 121;
+  --c-accent: 94 129 172;
+  --c-accent-hover: 76 107 145;
+  --c-btn-primary: 67 100 142;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-palette]):not([data-theme="light"]), :root[data-palette="nord"]:not([data-theme="light"]) {
+    color-scheme: dark; --shadow: 0 4px 16px rgba(0, 0, 0, .35);
+    --c-primary: 136 192 208;
+    --c-on-primary: 46 52 64;
+    --c-error: 249 176 184;
+    --c-error-container: 86 45 52;
+    --c-on-error-container: 247 223 226;
+    --c-background: 36 41 51;
+    --c-surface: 46 52 64;
+    --c-surface-container-lowest: 36 41 51;
+    --c-surface-container-low: 46 52 64;
+    --c-surface-container: 59 66 82;
+    --c-surface-container-high: 67 76 94;
+    --c-surface-container-highest: 76 86 106;
+    --c-on-surface: 236 239 244;
+    --c-on-surface-variant: 200 208 223;
+    --c-outline: 154 165 184;
+    --c-outline-variant: 67 76 94;
+    --c-selection-tint: 51 65 84;
+    --c-inverse-surface: 236 239 244;
+    --c-inverse-on-surface: 46 52 64;
+    --c-card: 46 52 64;
+    --c-field: 59 66 82;
+    --c-menu: 67 76 94;
+    --c-sub: 59 66 82;
+    --c-tip: 76 86 106;
+    --c-on-tip: 236 239 244;
+    --c-tip-edge: 91 101 121;
+    --c-accent: 94 129 172;
+    --c-accent-hover: 76 107 145;
+    --c-btn-primary: 67 100 142;
+  }
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { margin: 0; overflow: hidden; background: rgb(var(--c-background)); color: rgb(var(--c-on-surface)); font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  [hidden] { display: none !important; }
+  ::selection { background: rgb(var(--c-accent) / .35); color: rgb(var(--c-on-surface)); }
+  [data-theme="dark"] ::selection { background: rgb(var(--c-accent) / .55); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) ::selection { background: rgb(var(--c-accent) / .55); } }
+  input[type=number] { -moz-appearance: textfield; }
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type=checkbox] { accent-color: rgb(var(--c-accent)); width: 14px; height: 14px; margin: 0; cursor: pointer; }
+  input[type=color] { -webkit-appearance: none; appearance: none; padding: 0; border: 1px solid rgb(var(--c-outline-variant)); border-radius: 4px; cursor: pointer; background: none; }
+  input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+  input[type=color]::-webkit-color-swatch { border: 0; border-radius: 3px; }
+  input[type=color]::-moz-color-swatch { border: 0; border-radius: 3px; }
+  /* thin engineering scrollbars */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(118, 118, 127, .35); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(118, 118, 127, .55); }
+  ::-webkit-scrollbar-corner { background: transparent; }
+}
+@supports (-moz-appearance: none) { * { scrollbar-width: thin; scrollbar-color: rgba(118, 118, 127, .35) transparent; } }
+
+@layer components {
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none;
+    display: inline-block; width: 1em; height: 1em; overflow: hidden; white-space: nowrap; word-wrap: normal; direction: ltr; vertical-align: middle;
+    font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; flex: none; user-select: none;
+  }
+  .shadow-whisper { box-shadow: var(--shadow); }
+}
+
+/* ---- pointer loops (selection, fill handle, drags) ---- */
+body.nosel, body.nosel * { user-select: none; }
+body.filling, body.filling * { cursor: crosshair !important; }
+body.grabbing, body.grabbing * { cursor: grabbing !important; }
+
+/* ---- ScrollBox: hand-built bars in their own grid tracks, so they never cover the grid ---- */
+.swrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; min-width: 0; }
+.swrap > .sbox { grid-area: 1 / 1; min-height: 0; min-width: 0; overflow: auto; scrollbar-width: none; }
+.swrap > .sbox::-webkit-scrollbar { display: none; }
+.sbar.v { grid-area: 1 / 2; width: 10px; padding: 2px 1px; }
+.sbar.h { grid-area: 2 / 1; height: 10px; padding: 1px 2px; }
+.sbt { position: relative; width: 100%; height: 100%; touch-action: none; }
+.thumb { position: absolute; left: 0; top: 0; background: rgba(118, 118, 127, .35); border-radius: 4px; touch-action: none; }
+.thumb:hover, .thumb:active { background: rgba(118, 118, 127, .55); }
+.sbar.v .thumb { width: 100%; } .sbar.h .thumb { height: 100%; }
+
+/* ---- sheet grid: states the cell classes in Sheet.jsx switch on ---- */
+.sheet { border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.sheet { --grid-w: 2px; }
+.sheet td, .sheet th { border-right: var(--grid-w) solid rgb(var(--c-outline-variant)); border-bottom: var(--grid-w) solid rgb(var(--c-outline-variant)); }
+.sheet:focus { outline: none; }
+/* read-only columns (C.CFM, FRIC) recede; the editable CFM cells get a firmer edge */
+.sheet td.ro { border-right-color: rgb(var(--c-outline-variant) / .45); border-bottom-color: rgb(var(--c-outline-variant) / .45); }
+.sheet td.cfm { border-right-color: rgb(var(--c-outline) / .5); border-bottom-color: rgb(var(--c-outline) / .5); }
+.sheet td.ro:not(.text-error) { color: rgb(var(--c-on-surface-variant) / .7); }
+.sheet td.cfm { color: rgb(var(--c-on-surface)); font-weight: 500; }
+/* shaft separators: the right edge of each shaft's last column, and of the floor column */
+.sheet .sx { border-right-color: rgb(var(--c-outline)); }
+.sheet td.cfm.act { outline: 2px solid rgb(var(--c-accent)); outline-offset: -2px; font-weight: 600; color: rgb(var(--c-on-surface)); }
+.sheet .cin { width: 100%; background: transparent; border: 0; padding: 0; font: inherit; color: inherit; text-align: right; outline: none; }
+.sheet .fh { position: absolute; right: -4px; bottom: -4px; width: 8px; height: 8px; background: rgb(var(--c-accent)); border: 1px solid rgb(var(--c-surface-container-lowest)); cursor: crosshair; touch-action: none; z-index: 5; }
+@media (pointer: coarse) { .sheet .fh { width: 14px; height: 14px; right: -7px; bottom: -7px; } }
+.sheet .pv { color: rgb(var(--c-accent)); opacity: .8; }
+.sheet td.dfill { background: rgb(var(--c-selection-tint)); box-shadow: inset 0 0 0 1px rgb(var(--c-accent) / .5); }
+/* column being dragged: an empty slot while its ghost follows the pointer */
+.sheet td.dcol { background: rgb(var(--c-selection-tint)); color: transparent !important; }
+.sheet td.dcol .fh { display: none; }
+.sheet th.dr-src { background: rgb(var(--c-selection-tint)); box-shadow: inset 0 0 0 2px rgb(var(--c-accent)); }
